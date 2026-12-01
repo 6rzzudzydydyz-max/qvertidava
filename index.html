@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#050505">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     
@@ -12,7 +12,7 @@
     <style>
         /* Critical inline preloader lock to prevent any flash or scroll jump on reload */
         html.is-loading, html.is-loading body {
-            background-color: #030303 !important;
+            background-color: #050505 !important;
             overflow: hidden !important;
             height: 100dvh !important;
         }
@@ -20,7 +20,7 @@
             position: fixed;
             inset: 0;
             z-index: 9990;
-            background: #030303;
+            background: #050505;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -68,7 +68,7 @@
         }
 
         html { 
-            background-color: #030303; 
+            background-color: #050505; 
             height: 100%; 
         }
 
@@ -79,37 +79,22 @@
             scroll-behavior: auto !important;
         }
 
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
         body { 
             margin: 0; 
             color: #ffffff; 
             font-family: 'Plus Jakarta Sans', sans-serif; 
-            background-color: #030303;
+            background: linear-gradient(125deg, #050505, #1d1135, #2d121c, #050505);
+            background-size: 400% 400%;
+            animation: gradientMove 15s ease infinite;
             min-height: 100dvh;
             position: relative;
             overflow-x: hidden;
-        }
-
-        /* Ambient Background Glow */
-        .ambient-bg {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 0;
-            overflow: hidden;
-        }
-        .ambient-orb {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(130px);
-            opacity: 0.14;
-            animation: floatOrb 18s ease-in-out infinite alternate;
-        }
-        .orb-1 { width: 500px; height: 500px; background: #ffffff; top: -150px; left: 10%; }
-        .orb-2 { width: 450px; height: 450px; background: #6366f1; bottom: 10%; right: -100px; animation-delay: -6s; opacity: 0.1; }
-
-        @keyframes floatOrb {
-            0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(40px, 60px) scale(1.1); }
         }
 
         /* --- STEP-BY-STEP ZIG-ZAG LOGO ASSEMBLY (DESKTOP ONLY) --- */
@@ -148,7 +133,7 @@
             }
 
             #assembled-logo-svg {
-                width: clamp(190px, 22vw, 310px);
+                width: clamp(240px, 27vw, 390px);
                 height: auto;
                 overflow: visible;
                 transform: translate(-50%, -50%) scale(1);
@@ -264,21 +249,120 @@
             position: fixed; top: calc(24px + var(--safe-top)); left: 50%; transform: translate(-50%, 0);
             width: 95%; max-width: 1400px; z-index: 100; 
             background: rgba(255, 255, 255, 0.03);
-            backdrop-filter: blur(24px) saturate(180%);
-            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
             border: 1px solid rgba(255, 255, 255, 0.08); 
-            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1), 0 8px 32px rgba(0,0,0,0.4);
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.08), 0 8px 32px rgba(0,0,0,0.4);
             border-radius: 24px;
-            padding: 16px 28px; transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+            padding: 16px 28px; transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
             display: flex; align-items: center; opacity: 1;
         }
         #navbar.scrolled { 
             top: calc(12px + var(--safe-top)); width: 90%; padding: 10px 24px; 
-            background: rgba(10, 10, 10, 0.7); border-color: rgba(255, 255, 255, 0.15); 
+            background: rgba(5, 5, 5, 0.72); border-color: rgba(255, 255, 255, 0.15); 
         }
 
-        .nav-link { transition: color 0.3s ease; }
-        .nav-link:hover { color: #ffffff; }
+        /* Dark subtle scroll progress bar matching original dave site */
+        .animated-scroll-bar {
+            background: linear-gradient(125deg, #2d121c, #4b1a4a, #1d1135, #2d121c);
+            background-size: 400% 400%;
+            animation: gradientMove 15s ease infinite;
+            transition: none;
+        }
+
+        /* Translucent Glass Language Slider */
+        #lang-slider {
+            transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+        }
+
+        /* --- HERO LEIFU BUTTONS WITH REDIRECTING STATE --- */
+        .btn-leifu {
+            position: relative;
+            background: #fff;
+            color: #000;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            white-space: nowrap;
+            border: 1px solid transparent;
+            overflow: hidden;
+            z-index: 1;
+            cursor: pointer;
+        }
+        .btn-leifu::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(125deg, #1d1135, #2d121c, #4b1a4a, #1d1135);
+            background-size: 400% 400%;
+            animation: gradientMove 15s ease infinite;
+            opacity: 0;
+            transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: -1;
+        }
+        .btn-leifu:hover {
+            color: #fff;
+            transform: translateY(-3px);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 25px rgba(45, 18, 28, 0.35);
+        }
+        .btn-leifu:hover::before {
+            opacity: 1;
+        }
+        .btn-contact-outline {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .btn-contact-outline:hover {
+            background: transparent !important;
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+        .btn-leifu.redirecting {
+            color: #fff !important;
+            border-color: rgba(255, 255, 255, 0.25) !important;
+            transform: translateY(-3px) !important;
+            pointer-events: none;
+        }
+        .btn-leifu.redirecting::before {
+            opacity: 1 !important;
+        }
+
+        /* --- GLASS BUTTONS (FOOTER CONTACTS) --- */
+        .glass-btn {
+            background: rgba(18, 18, 18, 0.72);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.15), 0 8px 24px rgba(0, 0, 0, 0.4);
+            color: #ffffff;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            display: inline-flex; align-items: center; justify-content: center; gap: 10px; white-space: nowrap;
+            cursor: pointer;
+        }
+        .glass-btn:hover {
+            background: rgba(35, 35, 35, 0.85);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.25), 0 12px 32px rgba(0, 0, 0, 0.6);
+            transform: translateY(-3px) scale(1.02);
+        }
+        .glass-btn-primary {
+            background: #ffffff;
+            color: #000000;
+            border: 1px solid #ffffff;
+        }
+        .glass-btn-primary:hover {
+            background: rgba(255, 255, 255, 0.9);
+            color: #000000;
+        }
 
         /* --- VIDEO CARDS WITH LIVE HOVER & SPOTLIGHT --- */
         .video-card {
@@ -342,7 +426,7 @@
 
         /* --- BENTO SKILLS GRID --- */
         .bento-card {
-            background: rgba(15, 15, 15, 0.72);
+            background: rgba(255, 255, 255, 0.03);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             border: 1px solid rgba(255, 255, 255, 0.08);
@@ -353,8 +437,8 @@
             overflow: hidden;
         }
         .bento-card:hover {
-            background: rgba(25, 25, 25, 0.85);
-            border-color: rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.07);
+            border-color: rgba(255, 255, 255, 0.22);
             transform: translateY(-4px);
         }
 
@@ -365,7 +449,7 @@
             opacity: 0; transition: opacity 0.35s ease;
         }
         #video-modal.active { display: flex; opacity: 1; }
-        .modal-overlay { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.92); backdrop-filter: blur(18px); }
+        .modal-overlay { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.88); backdrop-filter: blur(18px); }
         .modal-content-wrapper { position: relative; z-index: 10; display: flex; align-items: center; justify-content: center; width: 90%; max-width: 1100px; }
         .modal-content { width: 100%; aspect-ratio: 16/9; background: #000; border-radius: 24px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.15); transform: scale(0.92); transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1); box-shadow: 0 25px 60px rgba(0,0,0,0.8); }
         #video-modal.active .modal-content { transform: scale(1); }
@@ -384,33 +468,44 @@
         }
         .modal-btn:hover { color: #fff; background: rgba(255,255,255,0.18); transform: scale(1.08); }
 
-        /* --- GLASS BUTTONS --- */
-        .glass-btn {
-            background: rgba(18, 18, 18, 0.72);
-            backdrop-filter: blur(20px) saturate(180%);
-            -webkit-backdrop-filter: blur(20px) saturate(180%);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.15), 0 8px 24px rgba(0, 0, 0, 0.4);
-            color: #ffffff;
+        /* --- FAQ WITH HOVER ILLUMINATION --- */
+        .faq-item { 
+            background: rgba(255, 255, 255, 0.03); 
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08); 
+            border-radius: 1.5rem; margin-bottom: 1rem; 
             transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-            display: inline-flex; align-items: center; justify-content: center; gap: 10px; white-space: nowrap;
-            cursor: pointer;
         }
-        .glass-btn:hover {
-            background: rgba(35, 35, 35, 0.85);
-            border-color: rgba(255, 255, 255, 0.3);
-            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.25), 0 12px 32px rgba(0, 0, 0, 0.6);
-            transform: translateY(-3px) scale(1.02);
+        .faq-item:hover {
+            background: rgba(255, 255, 255, 0.07);
+            border-color: rgba(255, 255, 255, 0.22);
+            transform: translateY(-3px);
         }
-        .glass-btn-primary {
-            background: #ffffff;
-            color: #000000;
-            border: 1px solid #ffffff;
+        .faq-item.active { 
+            border-color: rgba(255, 255, 255, 0.24); 
+            background: rgba(255, 255, 255, 0.06); 
         }
-        .glass-btn-primary:hover {
-            background: rgba(255, 255, 255, 0.9);
-            color: #000000;
+        .faq-trigger { 
+            width: 100%; padding: 24px 32px; 
+            display: grid; grid-template-columns: 1fr auto; 
+            align-items: center; gap: 16px; cursor: pointer; 
         }
+        .faq-title { font-size: 1.05rem; font-weight: 700; color: rgba(255, 255, 255, 0.92); text-align: left; line-height: 1.4; transition: color 0.3s ease; }
+        .faq-item:hover .faq-title { color: #ffffff; }
+        .faq-plus { 
+            position: relative; width: 24px; height: 24px;
+            display: inline-flex; align-items: center; justify-content: center;
+            opacity: 0.5; transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+        }
+        .faq-item:hover .faq-plus { opacity: 0.9; }
+        .faq-plus::before, .faq-plus::after { content: ''; position: absolute; background-color: #ffffff; border-radius: 2px; }
+        .faq-plus::before { width: 14px; height: 2px; }
+        .faq-plus::after { width: 2px; height: 14px; }
+        .faq-content { max-height: 0; overflow: hidden; transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+        .faq-inner { padding: 0 32px 28px 32px; color: rgba(255, 255, 255, 0.55); line-height: 1.65; font-size: 0.95rem; }
+        .faq-item.active .faq-plus { transform: rotate(45deg); opacity: 1; }
+        .faq-item.active .faq-content { max-height: 500px; }
 
         /* --- MINIMALIST CONTACT FORM --- */
         .minimal-field-group {
@@ -540,42 +635,13 @@
             transform: translateX(4px);
         }
 
-        /* --- FAQ --- */
-        .faq-item { 
-            background: rgba(15, 15, 15, 0.72); 
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.08); 
-            border-radius: 1.5rem; margin-bottom: 1rem; 
-            transition: border-color 0.3s ease, background 0.3s ease;
-        }
-        .faq-item.active { border-color: rgba(255, 255, 255, 0.22); background: rgba(25, 25, 25, 0.85); }
-        .faq-trigger { 
-            width: 100%; padding: 24px 32px; 
-            display: grid; grid-template-columns: 1fr auto; 
-            align-items: center; gap: 16px; cursor: pointer; 
-        }
-        .faq-title { font-size: 1.05rem; font-weight: 700; color: rgba(255, 255, 255, 0.92); text-align: left; line-height: 1.4; }
-        .faq-plus { 
-            position: relative; width: 24px; height: 24px;
-            display: inline-flex; align-items: center; justify-content: center;
-            opacity: 0.5; transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
-        }
-        .faq-plus::before, .faq-plus::after { content: ''; position: absolute; background-color: #ffffff; border-radius: 2px; }
-        .faq-plus::before { width: 14px; height: 2px; }
-        .faq-plus::after { width: 2px; height: 14px; }
-        .faq-content { max-height: 0; overflow: hidden; transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
-        .faq-inner { padding: 0 32px 28px 32px; color: rgba(255, 255, 255, 0.55); line-height: 1.65; font-size: 0.95rem; }
-        .faq-item.active .faq-plus { transform: rotate(45deg); opacity: 1; }
-        .faq-item.active .faq-content { max-height: 500px; }
-
         /* --- TYPOGRAPHY EFFECTS --- */
         .blur-word { 
             display: inline-block; white-space: pre-wrap; max-width: 100%;
             filter: blur(12px); opacity: 0; transform: translateY(15px); transition: 0.8s ease-out; 
         }
         .blur-word.visible { filter: blur(0px); opacity: 1; transform: translateY(0); }
-        .text-outline .blur-word { -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3); color: transparent; transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+        .text-outline .blur-word { -webkit-text-stroke: 1px rgba(255, 255, 255, 0.25); color: transparent; transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
 
         .hero-title-responsive { font-size: clamp(2.4rem, 9.2vw, 108px); }
         .footer-title-responsive { 
@@ -589,7 +655,6 @@
             will-change: transform, filter;
         }
 
-        /* Glow & Scale on "Let's work" text */
         #footer-title.text-glow {
             transform: scale(1.08);
             filter: drop-shadow(0 0 22px rgba(255, 255, 255, 0.65)) drop-shadow(0 0 55px rgba(255, 255, 255, 0.35));
@@ -600,6 +665,36 @@
         }
 
         .copy-hint { font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: rgba(255,255,255,0.45); margin-top: 0.75rem; font-weight: 700; }
+
+        /* Discord Copy Toast Notification */
+        #discord-toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: linear-gradient(125deg, #1d1135, #2d121c, #4b1a4a, #1d1135);
+            background-size: 400% 400%;
+            animation: gradientMove 15s ease infinite;
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: #fff;
+            padding: 14px 28px;
+            border-radius: 100px;
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        #discord-toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
         
         #backToTop { 
             position: fixed; bottom: calc(28px + var(--safe-bottom)); right: 28px; 
@@ -611,12 +706,6 @@
         }
         #backToTop.show { opacity: 1; visibility: visible; }
         #backToTop:hover { transform: translateY(-4px); }
-        
-        #lang-slider { 
-            transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1); 
-            box-shadow: 0 2px 8px rgba(0,0,0,0.2), inset 0 -1px 1px rgba(0,0,0,0.1);
-        }
-        .lang-active-text { color: #000 !important; }
 
         @media (max-width: 640px) {
             .section-header { flex-direction: column; align-items: flex-start !important; gap: 8px; }
@@ -639,58 +728,44 @@
         </defs>
     </svg>
 
-    <!-- Ambient Glow -->
-    <div class="ambient-bg">
-        <div class="ambient-orb orb-1"></div>
-        <div class="ambient-orb orb-2"></div>
-    </div>
-
-    <!-- Step-by-Step Zig-Zag Logo Follower (Desktop only: >= 1024px) -->
+    <!-- Step-by-Step Zig-Zag Torn/Sculpted Logo Follower (Desktop only: >= 1024px, Character 大卫) -->
     <div id="scroll-logo-follower" aria-hidden="true">
         <div id="logo-blur-wrapper">
-            <svg id="assembled-logo-svg" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <!-- STAGE 1 (01 Horizontal -> Right): Core Left Trunk & Top Bars (3 pieces) -->
-                <g class="logo-stroke-piece" data-stage="1" style="--ox: 90px; --oy: -110px; --or: -28deg; --delay: 0ms;">
-                    <path d="M32 52 L134 36 L138 56 L36 72 Z" fill="#52525b"/>
-                    <path d="M24 44 L126 28 L130 48 L28 64 Z" fill="#ffffff"/>
+            <svg id="assembled-logo-svg" viewBox="0 0 430 270" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- STAGE 1 (01 Horizontal -> Right): Left Character 大 Jagged Crossbar (split into 2 torn shards) -->
+                <g class="logo-stroke-piece" data-stage="1" style="--ox: -140px; --oy: -85px; --or: -24deg; --delay: 0ms;">
+                    <path d="M26 106 L112 94 L106 122 L20 132 Z" fill="#52525b"/>
+                    <path d="M18 98 L104 86 L98 114 L12 124 Z" fill="#ffffff"/>
                 </g>
-                <g class="logo-stroke-piece" data-stage="1" style="--ox: -120px; --oy: -40px; --or: 20deg; --delay: 90ms;">
-                    <path d="M28 106 L134 106 L134 126 L28 126 Z" fill="#52525b"/>
-                    <path d="M20 98 L126 98 L126 118 L20 118 Z" fill="#ffffff"/>
-                </g>
-                <g class="logo-stroke-piece" data-stage="1" style="--ox: 0px; --oy: 140px; --or: -12deg; --delay: 180ms;">
-                    <path d="M74 52 L96 52 L96 294 L74 294 Z" fill="#52525b"/>
-                    <path d="M66 44 L88 44 L88 286 L66 286 Z" fill="#ffffff"/>
+                <g class="logo-stroke-piece" data-stage="1" style="--ox: 110px; --oy: -95px; --or: 28deg; --delay: 110ms;">
+                    <path d="M126 92 L204 82 L196 112 L120 120 Z" fill="#52525b"/>
+                    <path d="M118 84 L196 74 L188 104 L112 112 Z" fill="#ffffff"/>
                 </g>
 
-                <!-- STAGE 2 (02 Vertical -> Left): Left Sweeps Complete Left Radical 禾 (+2 pieces) -->
-                <g class="logo-stroke-piece" data-stage="2" style="--ox: -130px; --oy: 90px; --or: -36deg; --delay: 60ms;">
-                    <path d="M76 122 L95 128 C82 175 62 212 34 242 L20 226 C46 198 64 164 76 122 Z" fill="#52525b"/>
-                    <path d="M68 114 L87 120 C74 167 54 204 26 234 L12 218 C38 190 56 156 68 114 Z" fill="#ffffff"/>
+                <!-- STAGE 2 (02 Vertical -> Left): Left Character 大 Torn Sweeps (Completes 大) -->
+                <g class="logo-stroke-piece" data-stage="2" style="--ox: -120px; --oy: 120px; --or: -34deg; --delay: 40ms;">
+                    <path d="M104 32 L134 24 L126 114 C118 176 86 218 32 246 L16 220 C66 196 92 160 100 112 Z" fill="#52525b"/>
+                    <path d="M96 24 L126 16 L118 106 C110 168 78 210 24 238 L8 212 C58 188 84 152 92 104 Z" fill="#ffffff"/>
                 </g>
-                <g class="logo-stroke-piece" data-stage="2" style="--ox: 80px; --oy: 80px; --or: 42deg; --delay: 160ms;">
-                    <path d="M94 146 L134 182 L120 198 L82 162 Z" fill="#52525b"/>
-                    <path d="M86 138 L126 174 L112 190 L74 154 Z" fill="#ffffff"/>
-                </g>
-
-                <!-- STAGE 3 (03 Pipeline -> Right): Right Hook & Inner Stroke (+2 pieces) -->
-                <g class="logo-stroke-piece" data-stage="3" style="--ox: 110px; --oy: -120px; --or: 24deg; --delay: 60ms;">
-                    <path d="M206 38 L228 38 L228 190 C228 206 218 214 202 214 L182 214 L182 194 L198 194 C204 194 206 191 206 184 Z" fill="#52525b"/>
-                    <path d="M198 30 L220 30 L220 182 C220 198 210 206 194 206 L174 206 L174 186 L190 186 C196 186 198 183 198 176 Z" fill="#ffffff"/>
-                </g>
-                <g class="logo-stroke-piece" data-stage="3" style="--ox: -70px; --oy: -90px; --or: -30deg; --delay: 160ms;">
-                    <path d="M162 84 L183 90 C174 128 160 160 142 184 L126 170 C142 148 154 118 162 84 Z" fill="#52525b"/>
-                    <path d="M154 76 L175 82 C166 120 152 152 134 176 L118 162 C134 140 146 110 154 76 Z" fill="#ffffff"/>
+                <g class="logo-stroke-piece" data-stage="2" style="--ox: 95px; --oy: 115px; --or: 38deg; --delay: 150ms;">
+                    <path d="M118 128 L144 116 C154 162 178 194 214 214 L194 242 C152 216 128 178 118 128 Z" fill="#52525b"/>
+                    <path d="M110 120 L136 108 C146 154 170 186 206 206 L186 234 C144 208 120 170 110 120 Z" fill="#ffffff"/>
                 </g>
 
-                <!-- STAGE 4 (04 FAQ -> Left, then Footer -> Center): Final Outer & Bottom Sweeps Lock 秒 (+2 pieces) -->
-                <g class="logo-stroke-piece" data-stage="4" style="--ox: 140px; --oy: -70px; --or: 38deg; --delay: 80ms;">
-                    <path d="M254 82 C274 106 290 134 300 164 L280 172 C270 144 256 118 238 96 Z" fill="#52525b"/>
-                    <path d="M246 74 C266 98 282 126 292 156 L272 164 C262 136 248 110 230 88 Z" fill="#ffffff"/>
+                <!-- STAGE 3 (03 Pipeline -> Right): Right Character 卫 Torn Hook & Slashed Spine -->
+                <g class="logo-stroke-piece" data-stage="3" style="--ox: 135px; --oy: -105px; --or: 24deg; --delay: 40ms;">
+                    <path d="M248 54 L388 38 L398 54 L388 158 C386 174 374 182 356 182 L334 182 L338 156 L356 156 C362 156 365 153 366 146 L372 66 L242 82 Z" fill="#52525b"/>
+                    <path d="M240 46 L380 30 L390 46 L380 150 C378 166 366 174 348 174 L326 174 L330 148 L348 148 C354 148 357 145 358 138 L364 58 L234 74 Z" fill="#ffffff"/>
                 </g>
-                <g class="logo-stroke-piece" data-stage="4" style="--ox: 120px; --oy: 130px; --or: 28deg; --delay: 190ms;">
-                    <path d="M262 178 L283 188 C254 246 202 280 132 292 L128 271 C190 260 236 230 262 178 Z" fill="#52525b"/>
-                    <path d="M254 170 L275 180 C246 238 194 272 124 284 L120 263 C182 252 228 222 254 170 Z" fill="#ffffff"/>
+                <g class="logo-stroke-piece" data-stage="3" style="--ox: -65px; --oy: 125px; --or: -18deg; --delay: 150ms;">
+                    <path d="M294 74 L322 68 L314 228 L286 236 Z" fill="#52525b"/>
+                    <path d="M286 66 L314 60 L306 220 L278 228 Z" fill="#ffffff"/>
+                </g>
+
+                <!-- STAGE 4 (04 FAQ -> Left, Footer -> Center): Right Character 卫 Jagged Base Slash (Completes 大卫) -->
+                <g class="logo-stroke-piece" data-stage="4" style="--ox: 145px; --oy: 100px; --or: 26deg; --delay: 80ms;">
+                    <path d="M232 214 L416 192 L408 222 L224 242 Z" fill="#52525b"/>
+                    <path d="M224 206 L408 184 L400 214 L216 234 Z" fill="#ffffff"/>
                 </g>
             </svg>
         </div>
@@ -704,7 +779,7 @@
             </div>
         </div>
     </div>
-    <img src="./logo small.png" alt="Secretyshka Logo" id="flying-logo">
+    <img src="./logo small.png" alt="Logo" id="flying-logo">
 
     <!-- Video Modal -->
     <div id="video-modal">
@@ -723,6 +798,12 @@
         </div>
     </div>
 
+    <!-- Discord Toast Notification -->
+    <div id="discord-toast">
+        <i class="fa-brands fa-discord text-white/90"></i>
+        <span id="discord-toast-text">qvertidavaa скопирован!</span>
+    </div>
+
     <a href="#hero-sec" id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
 
     <!-- Navbar -->
@@ -732,22 +813,29 @@
                 <img src="./logo small.png" alt="Logo" id="nav-logo-img" class="h-full w-auto block">
             </a>
             
-            <div class="hidden lg:flex items-center gap-2 text-gray-400">
-                <a href="#horizontal" class="nav-link px-3 py-2 text-[10px] font-black uppercase tracking-[0.2em]" data-i18n="nav-horizontal">Horizontal</a>
+            <!-- Center Nav Pill with Dark Subtle Scroll Progress Line -->
+            <div class="hidden lg:flex items-center bg-white/5 border border-white/10 px-1 py-1 rounded-full backdrop-blur-sm relative overflow-hidden pb-[4px]">
+                <a href="#horizontal" class="px-5 py-2 text-[10px] font-black uppercase tracking-[0.2em] hover:text-purple-300 transition-colors" data-i18n="nav-horizontal">Horizontal</a>
                 <div class="w-[1px] h-3 bg-white/10"></div>
-                <a href="#vertical" class="nav-link px-3 py-2 text-[10px] font-black uppercase tracking-[0.2em]" data-i18n="nav-vertical">Vertical</a>
+                <a href="#vertical" class="px-5 py-2 text-[10px] font-black uppercase tracking-[0.2em] hover:text-purple-300 transition-colors" data-i18n="nav-vertical">Vertical</a>
                 <div class="w-[1px] h-3 bg-white/10"></div>
-                <a href="#skills" class="nav-link px-3 py-2 text-[10px] font-black uppercase tracking-[0.2em]" data-i18n="nav-skills">Pipeline</a>
+                <a href="#skills" class="px-5 py-2 text-[10px] font-black uppercase tracking-[0.2em] hover:text-purple-300 transition-colors" data-i18n="nav-skills">Pipeline</a>
                 <div class="w-[1px] h-3 bg-white/10"></div>
-                <a href="#faq" class="nav-link px-3 py-2 text-[10px] font-black uppercase tracking-[0.2em]" data-i18n="nav-faq">FAQ</a>
+                <a href="#faq" class="px-5 py-2 text-[10px] font-black uppercase tracking-[0.2em] hover:text-purple-300 transition-colors" data-i18n="nav-faq">FAQ</a>
+                
+                <!-- Scroll Progress Indicator -->
+                <div class="absolute bottom-0 left-3 right-3 h-[2px] bg-white/5 rounded-full overflow-hidden">
+                    <div id="scroll-progress" class="h-full w-0 animated-scroll-bar rounded-full"></div>
+                </div>
             </div>
 
+            <!-- Right Controls: Contact + Translucent Language Switcher -->
             <div class="flex items-center gap-4">
-                <a href="#contact" class="hidden sm:block text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 nav-link" data-i18n="btn-contact-nav">Contact</a>
-                <div class="relative flex bg-white/10 p-1 rounded-xl border border-white/10 w-[80px] md:w-[90px] h-[32px] md:h-[36px] overflow-hidden" style="box-shadow: inset 0 1px 3px rgba(0,0,0,0.5);">
-                    <div id="lang-slider" class="absolute top-1 left-1 bottom-1 w-[36px] md:w-[42px] bg-white rounded-lg z-0"></div>
-                    <button onclick="changeLang('en')" class="relative z-10 w-1/2 text-[9px] md:text-[10px] font-black" id="txt-en">EN</button>
-                    <button onclick="changeLang('ru')" class="relative z-10 w-1/2 text-[9px] md:text-[10px] font-black" id="txt-ru">RU</button>
+                <a href="#contact" class="hidden sm:block text-[10px] font-black uppercase tracking-[0.2em] hover:text-purple-300 transition-colors" data-i18n="btn-contact-nav">Contact</a>
+                <div class="relative flex items-center bg-white/5 p-1 rounded-xl border border-white/10 w-[80px] md:w-[90px] h-[32px] md:h-[36px] overflow-hidden" id="lang-switch-box">
+                    <div id="lang-slider" class="absolute top-1 bottom-1 left-1 w-[35px] md:w-[40px] rounded-lg z-0"></div>
+                    <button onclick="changeLang('en')" class="relative z-10 w-1/2 text-center text-[9px] md:text-[10px] font-black text-white transition-colors duration-300" id="txt-en">EN</button>
+                    <button onclick="changeLang('ru')" class="relative z-10 w-1/2 text-center text-[9px] md:text-[10px] font-black text-white/40 transition-colors duration-300" id="txt-ru">RU</button>
                 </div>
             </div>
         </div>
@@ -765,11 +853,14 @@
                 <p class="text-gray-400 text-base md:text-xl max-w-xl mx-auto mb-10 font-medium blur-target" data-i18n="hero-desc">High-end vertical content and cinematic motion design.</p>
                 
                 <div class="flex flex-col sm:flex-row justify-center gap-4 hero-actions">
-                    <a href="#horizontal" class="glass-btn glass-btn-primary px-10 py-5 rounded-full uppercase tracking-widest text-[10px] font-black">
-                        <span data-i18n="btn-work">View Projects</span>
-                        <i class="fa-solid fa-arrow-right text-[12px]"></i>
-                    </a>
-                    <a href="#contact" class="glass-btn px-10 py-5 rounded-full uppercase tracking-widest text-[10px] font-black" data-i18n="btn-contact-main">Contact Me</a>
+                    <button type="button" onclick="handleWorkButtonClick(this)" class="btn-leifu px-10 py-5 rounded-full uppercase tracking-widest text-[10px]">
+                        <span id="btn-work-text" data-i18n="btn-work">View Projects</span>
+                        <i class="fa-solid fa-arrow-right text-[12px]" id="btn-work-icon"></i>
+                    </button>
+                    <button type="button" onclick="handleContactButtonClick(this)" class="btn-leifu btn-contact-outline px-10 py-5 rounded-full uppercase tracking-widest text-[10px]">
+                        <span id="btn-contact-text" data-i18n="btn-contact-main">Contact Me</span>
+                        <i class="fa-solid fa-arrow-down text-[12px]" id="btn-contact-icon"></i>
+                    </button>
                 </div>
             </div>
         </header>
@@ -779,7 +870,7 @@
             <section id="horizontal" class="mb-36">
                 <div class="section-header flex justify-between items-end mb-12 border-b border-white/10 pb-8">
                     <h2 class="text-4xl md:text-5xl font-black uppercase tracking-tighter blur-target" data-i18n="sec-horizontal">Horizontal</h2>
-                    <span class="section-number text-gray-600 font-bold uppercase tracking-widest text-[10px] italic">01 / 16:9</span>
+                    <span class="section-number text-gray-500 font-bold uppercase tracking-widest text-[10px] italic">01 / 16:9</span>
                 </div>
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
                     <div class="lg:col-span-7 flex flex-col gap-8">
@@ -810,7 +901,7 @@
             <section id="vertical" class="mb-36">
                 <div class="section-header w-full flex justify-between items-end mb-12 border-b border-white/10 pb-8">
                     <h2 class="text-4xl md:text-5xl font-black uppercase tracking-tighter blur-target" data-i18n="sec-vertical">Vertical</h2>
-                    <span class="section-number text-gray-600 font-bold uppercase tracking-widest text-[10px] italic">02 / 9:16</span>
+                    <span class="section-number text-gray-500 font-bold uppercase tracking-widest text-[10px] italic">02 / 9:16</span>
                 </div>
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
                     <div class="lg:col-span-5 logo-slot min-h-[460px] order-2 lg:order-1" id="slot-left-1"></div>
@@ -840,7 +931,7 @@
             <section id="skills" class="mb-36">
                 <div class="section-header flex justify-between items-end mb-12 border-b border-white/10 pb-8">
                     <h2 class="text-4xl md:text-5xl font-black uppercase tracking-tighter blur-target" data-i18n="sec-skills">Pipeline & Tools</h2>
-                    <span class="section-number text-gray-600 font-bold uppercase tracking-widest text-[10px] italic">03 / Stack</span>
+                    <span class="section-number text-gray-500 font-bold uppercase tracking-widest text-[10px] italic">03 / Stack</span>
                 </div>
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
                     <div class="lg:col-span-7 flex flex-col gap-5">
@@ -880,14 +971,14 @@
             <section id="faq" class="mb-24">
                 <div class="section-header flex justify-between items-end mb-12 border-b border-white/10 pb-8">
                     <h2 class="text-4xl md:text-5xl font-black uppercase tracking-tighter blur-target" data-i18n="sec-faq">Common Questions</h2>
-                    <span class="section-number text-gray-600 font-bold uppercase tracking-widest text-[10px] italic">04 / Info</span>
+                    <span class="section-number text-gray-500 font-bold uppercase tracking-widest text-[10px] italic">04 / Info</span>
                 </div>
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
                     <div class="lg:col-span-5 logo-slot min-h-[360px] order-2 lg:order-1" id="slot-left-2"></div>
 
-                    <div class="lg:col-span-7 space-y-4 order-1 lg:order-2">
+                    <div class="lg:col-span-7 space-y-4 order-1 lg:order-2" id="faq-container">
                         <div class="faq-item" data-aos="fade-up">
-                            <div class="faq-trigger" onclick="toggleFaq(this)">
+                            <div class="faq-trigger" onclick="toggleFaq(event, this)">
                                 <span class="faq-title" data-i18n="faq-q1">How much does the service cost?</span>
                                 <span class="faq-plus"></span>
                             </div>
@@ -896,7 +987,7 @@
                             </div>
                         </div>
                         <div class="faq-item" data-aos="fade-up" data-aos-delay="100">
-                            <div class="faq-trigger" onclick="toggleFaq(this)">
+                            <div class="faq-trigger" onclick="toggleFaq(event, this)">
                                 <span class="faq-title" data-i18n="faq-q2">What do I need to get started?</span>
                                 <span class="faq-plus"></span>
                             </div>
@@ -905,7 +996,7 @@
                             </div>
                         </div>
                         <div class="faq-item" data-aos="fade-up" data-aos-delay="200">
-                            <div class="faq-trigger" onclick="toggleFaq(this)">
+                            <div class="faq-trigger" onclick="toggleFaq(event, this)">
                                 <span class="faq-title" data-i18n="faq-q3">How long does it take?</span>
                                 <span class="faq-plus"></span>
                             </div>
@@ -927,7 +1018,7 @@
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-center relative z-10">
-                    <!-- Left Column (7 cols): Inputs + Circular Submit Button side-by-side -->
+                    <!-- Left Column (7 cols): Inputs + Circular Submit Button -->
                     <div class="lg:col-span-7">
                         <form id="lead-form" class="w-full" novalidate>
                             <!-- Hidden honeypot field against spam bots -->
@@ -962,7 +1053,7 @@
                                     </div>
                                 </div>
 
-                                <!-- Circular Submit Button positioned between form fields and right divider -->
+                                <!-- Circular Submit Button -->
                                 <div class="flex justify-center sm:justify-end shrink-0">
                                     <button type="submit" id="lead-submit-btn" class="circle-submit-btn title-glow-trigger">
                                         <i class="fa-solid fa-arrow-right text-base" id="submit-btn-icon"></i>
@@ -976,24 +1067,24 @@
                         </form>
                     </div>
 
-                    <!-- Right Column (5 cols): Direct Contacts -->
+                    <!-- Right Column (5 cols): Direct Contacts (Telegram, Discord copy, Email copy) -->
                     <div class="lg:col-span-5 flex flex-col justify-center lg:pl-10 lg:border-l lg:border-white/10 pt-2">
                         <p class="text-[10px] font-black uppercase tracking-[0.25em] text-gray-500 mb-6 text-center lg:text-left" data-i18n="or-direct">Or direct message</p>
                         
                         <div class="flex flex-col gap-4 w-full max-w-md mx-auto lg:mx-0">
-                            <a href="https://t.me/secretyshka" target="_blank" class="title-glow-trigger glass-btn glass-btn-primary px-8 py-4 rounded-full uppercase tracking-widest text-[11px] font-black w-full">
+                            <a href="https://t.me/qvertidava" target="_blank" class="title-glow-trigger glass-btn glass-btn-primary px-8 py-4 rounded-full uppercase tracking-widest text-[11px] font-black w-full">
                                 <span data-i18n="btn-discuss-in">Discuss project in</span>
                                 <i class="fa-brands fa-telegram text-base"></i>
                             </a>
-                            <a href="https://x.com/secretyshka" target="_blank" class="title-glow-trigger glass-btn glass-btn-primary px-8 py-4 rounded-full uppercase tracking-widest text-[11px] font-black w-full">
+                            <button type="button" onclick="copyDiscord()" class="title-glow-trigger glass-btn glass-btn-primary px-8 py-4 rounded-full uppercase tracking-widest text-[11px] font-black w-full">
                                 <span data-i18n="btn-discuss-in">Discuss project in</span>
-                                <i class="fa-brands fa-x-twitter text-base"></i>
-                            </a>
+                                <i class="fa-brands fa-discord text-base"></i>
+                            </button>
 
                             <div class="pt-2">
                                 <button type="button" id="copy-email" onclick="copyEmail()" class="title-glow-trigger glass-btn px-8 py-4 rounded-full text-xs font-bold tracking-wide w-full">
                                     <i class="fa-solid fa-envelope text-sm" id="mail-icon"></i>
-                                    <span id="email-text">secretg836@gmail.com</span>
+                                    <span id="email-text">davtandavid04881@gmail.com</span>
                                 </button>
                                 <p class="copy-hint text-center" data-i18n="copy-hint">Click to copy email</p>
                             </div>
@@ -1001,7 +1092,7 @@
                     </div>
                 </div>
 
-                <p class="mt-20 text-[10px] text-gray-500 uppercase tracking-widest font-black italic text-center relative z-10">© 2026 Secretyshka Edits.</p>
+                <p class="mt-20 text-[10px] text-gray-500 uppercase tracking-widest font-black italic text-center relative z-10">© 2026 qvertidava^ Edits.</p>
             </div>
         </footer>
     </div>
@@ -1010,7 +1101,8 @@
     <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
-        const WORKER_URL = "https://curly-rain-7bf9.secretg836.workers.dev";
+        // Replace with your friend's Cloudflare Worker URL when created
+        const WORKER_URL = "https://plain-queen-f4b6.6rzzudzydydyz.workers.dev";
         const logoFollower = document.getElementById('scroll-logo-follower');
         const motionBlurNode = document.getElementById('motion-blur-node');
         let isAnchorJumping = false;
@@ -1071,6 +1163,22 @@
             logoFollower.classList.remove('anchor-jumping');
         }
 
+        function jumpToSection(targetEl, duration = 1.05) {
+            if (!targetEl) return;
+            startAnchorDissolve();
+            if (lenis) {
+                lenis.scrollTo(targetEl, {
+                    offset: -90,
+                    duration: duration,
+                    onComplete: finishAnchorMaterialize
+                });
+            } else {
+                targetEl.scrollIntoView({ behavior: 'smooth' });
+            }
+            anchorEarlyRevealTimer = setTimeout(finishAnchorMaterialize, duration * 720);
+            anchorFallbackTimer = setTimeout(finishAnchorMaterialize, duration * 1100);
+        }
+
         // --- SMOOTH WHEEL SCROLL (LENIS) ---
         let lenis = null;
         if (typeof Lenis !== 'undefined') {
@@ -1097,18 +1205,7 @@
                         const targetEl = document.querySelector(targetId);
                         if (targetEl) {
                             e.preventDefault();
-
-                            const jumpDuration = 1.05;
-                            startAnchorDissolve();
-
-                            lenis.scrollTo(targetEl, {
-                                offset: -90,
-                                duration: jumpDuration,
-                                onComplete: finishAnchorMaterialize
-                            });
-
-                            anchorEarlyRevealTimer = setTimeout(finishAnchorMaterialize, jumpDuration * 720);
-                            anchorFallbackTimer = setTimeout(finishAnchorMaterialize, jumpDuration * 1100);
+                            jumpToSection(targetEl, 1.05);
                         }
                     }
                 });
@@ -1122,6 +1219,39 @@
                 finishAnchorMaterialize();
             }
         }, { passive: true });
+
+        // --- HERO BUTTONS WITH "REDIRECTING..." STATE ---
+        function handleWorkButtonClick(btn) {
+            const btnText = document.getElementById('btn-work-text');
+            const btnIcon = document.getElementById('btn-work-icon');
+            btn.classList.add('redirecting');
+            btnText.innerText = (currentLang === 'ru') ? "Переносим..." : "Redirecting...";
+            btnIcon.className = "fa-solid fa-spinner fa-spin text-[12px]";
+            
+            jumpToSection(document.getElementById('horizontal'), 1.05);
+
+            setTimeout(() => {
+                btn.classList.remove('redirecting');
+                btnText.innerText = translations[currentLang]["btn-work"];
+                btnIcon.className = "fa-solid fa-arrow-right text-[12px]";
+            }, 1000);
+        }
+
+        function handleContactButtonClick(btn) {
+            const btnText = document.getElementById('btn-contact-text');
+            const btnIcon = document.getElementById('btn-contact-icon');
+            btn.classList.add('redirecting');
+            btnText.innerText = (currentLang === 'ru') ? "Переносим..." : "Redirecting...";
+            btnIcon.className = "fa-solid fa-spinner fa-spin text-[12px]";
+            
+            jumpToSection(document.getElementById('contact'), 1.15);
+
+            setTimeout(() => {
+                btn.classList.remove('redirecting');
+                btnText.innerText = translations[currentLang]["btn-contact-main"];
+                btnIcon.className = "fa-solid fa-arrow-down text-[12px]";
+            }, 1000);
+        }
 
         // --- GLOW & SCALE ON "LET'S WORK" TEXT (ONLY SUBMIT & DIRECT BUTTONS) ---
         const footerTitle = document.getElementById('footer-title');
@@ -1214,10 +1344,20 @@
         });
 
         // --- FAQ ---
-        function toggleFaq(el) {
-            el.parentElement.classList.toggle('active');
+        function toggleFaq(event, el) {
+            event.stopPropagation();
+            const item = el.parentElement;
+            const isActive = item.classList.contains('active');
+            document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+            if (!isActive) item.classList.add('active');
             setTimeout(() => requestAnimationFrame(updateZigZagLogo), 420);
         }
+        document.addEventListener('click', (event) => {
+            const faqContainer = document.getElementById('faq-container');
+            if (faqContainer && !faqContainer.contains(event.target)) {
+                document.querySelectorAll('.faq-item').forEach(item => item.classList.remove('active'));
+            }
+        });
 
         // --- VIDEO MODAL & GALLERY NAVIGATION ---
         const projects = [
@@ -1301,8 +1441,8 @@
             });
         });
 
-        // --- COPY EMAIL ---
-        const email = "secretg836@gmail.com";
+        // --- COPY EMAIL & DISCORD ---
+        const email = "davtandavid04881@gmail.com";
         function copyEmail() {
             navigator.clipboard.writeText(email);
             const text = document.getElementById('email-text');
@@ -1313,6 +1453,16 @@
                 text.innerText = email; 
                 btn.style.background = ""; 
             }, 2000);
+        }
+
+        function copyDiscord() {
+            const discordUsername = "qvertidavaa";
+            navigator.clipboard.writeText(discordUsername);
+            const toast = document.getElementById('discord-toast');
+            const toastText = document.getElementById('discord-toast-text');
+            toastText.innerText = (currentLang === 'ru') ? `${discordUsername} скопирован!` : `${discordUsername} copied!`;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
         }
 
         // --- TRANSLATIONS ---
@@ -1329,7 +1479,7 @@
                 "sec-faq": "Common Questions", 
                 "faq-q1": "How much does the service cost?", "faq-a1": "The price depends on the complexity of the project, the length of the footage, and the density of motion graphics. Contact me for a personal quote.",
                 "faq-q2": "What do I need to get started?", "faq-a2": "I will need your source footage, a brief description of the task, and any references or branding materials you have.",
-                "faq-q3": "How long does it take?", "faq-a3": "Usually, a vertical video takes 1-3 days, while a complex horizontal project or motion design can take up to a week.",
+                "faq-q3": "How long does it take?", "faq-a3": "Usually 1-3 days for vertical videos (Reels/Shorts) and up to a week for complex horizontal projects.",
                 "form-name": "Your name",
                 "form-contact": "Your Telegram (@username) or Email",
                 "form-message": "Tell me about your project...",
@@ -1382,16 +1532,27 @@
         }
 
         function changeLang(lang, force = false) {
-            const slider = document.getElementById('lang-slider');
-            const btnEn = document.getElementById('txt-en');
-            const btnRu = document.getElementById('txt-ru');
             if (lang === currentLang && !force) return;
             currentLang = lang;
             localStorage.setItem('prefLang', lang);
-            
+
+            const slider = document.getElementById('lang-slider');
             slider.style.transform = (lang === 'en') ? 'translateX(0)' : 'translateX(100%)';
-            if (lang === 'en') { btnEn.classList.add('lang-active-text'); btnRu.classList.remove('lang-active-text'); }
-            else { btnRu.classList.add('lang-active-text'); btnEn.classList.remove('lang-active-text'); }
+
+            const btnEn = document.getElementById('txt-en');
+            const btnRu = document.getElementById('txt-ru');
+
+            if (lang === 'en') {
+                btnEn.classList.remove('text-white/40');
+                btnEn.classList.add('text-white');
+                btnRu.classList.remove('text-white');
+                btnRu.classList.add('text-white/40');
+            } else {
+                btnEn.classList.remove('text-white');
+                btnEn.classList.add('text-white/40');
+                btnRu.classList.remove('text-white/40');
+                btnRu.classList.add('text-white');
+            }
             
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
@@ -1565,13 +1726,20 @@
 
         let scrollTicking = false;
         window.addEventListener('scroll', () => {
-            const nav = document.getElementById('navbar');
-            const btt = document.getElementById('backToTop');
-            nav.classList.toggle('scrolled', window.pageYOffset > 50);
-            btt.classList.toggle('show', window.pageYOffset > 400);
-
             if (!scrollTicking) {
                 requestAnimationFrame(() => {
+                    const nav = document.getElementById('navbar');
+                    const btt = document.getElementById('backToTop');
+                    nav.classList.toggle('scrolled', window.pageYOffset > 50);
+                    btt.classList.toggle('show', window.pageYOffset > 400);
+
+                    // Update Top Nav Scroll Progress Bar
+                    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                    const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                    const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+                    const progress = document.getElementById('scroll-progress');
+                    if (progress) progress.style.width = scrollPercent + '%';
+
                     updateZigZagLogo();
                     scrollTicking = false;
                 });
@@ -1626,13 +1794,6 @@
         document.addEventListener('DOMContentLoaded', () => {
             window.scrollTo(0, 0);
             if (lenis) lenis.scrollTo(0, { immediate: true });
-
-            const slider = document.getElementById('lang-slider');
-            const btnEn = document.getElementById('txt-en');
-            const btnRu = document.getElementById('txt-ru');
-            slider.style.transform = (currentLang === 'en') ? 'translateX(0)' : 'translateX(100%)';
-            if (currentLang === 'en') { btnEn.classList.add('lang-active-text'); btnRu.classList.remove('lang-active-text'); }
-            else { btnRu.classList.add('lang-active-text'); btnEn.classList.remove('lang-active-text'); }
 
             setTimeout(() => {
                 runLogoTransition();
